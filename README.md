@@ -27,7 +27,7 @@ Planned screenshots cover the dashboard, provider settings, and the four-mode bu
 
 STT and rewrite can be combined independently, for example Gemini transcription with Groq rewriting. Automatic rewrite follows the selected STT provider for OpenAI and Groq. For Gemini, it uses the most recent OpenAI or Groq STT choice. New profiles start with OpenAI. TapStop fixes the STT provider when recording starts and reads mode and rewrite settings when recording stops.
 
-Gemini sends the original M4A through the Google Interactions API with `store=false`. If the Base64-encoded request including JSON exceeds 20 MB, TapStop uploads the audio through the Files API and attempts to delete it after success, failure, or cancellation. A lost connection can prevent deletion. Google automatically deletes uploaded files after 48 hours. Gemini accepts recordings up to one hour. Gemini receives personal dictionary entries as transcription vocabulary, including in Raw mode. [Transcription](https://aistudio.google.com/docs/transcribe) · [Files API](https://aistudio.google.com/docs/files)
+Gemini sends the original M4A through the Google Interactions API with `store=false`. If the Base64-encoded request including JSON exceeds 20 MB, TapStop uploads the audio through the Files API and attempts to delete it after success, failure, or cancellation. A lost connection can prevent deletion. Google automatically deletes uploaded files after 48 hours. TapStop limits Gemini recordings to one hour. Gemini receives personal dictionary entries as transcription vocabulary, including in Raw mode. [Transcription](https://aistudio.google.com/docs/transcribe) · [Files API](https://aistudio.google.com/docs/files)
 
 ## 5. Cloud Releases
 
