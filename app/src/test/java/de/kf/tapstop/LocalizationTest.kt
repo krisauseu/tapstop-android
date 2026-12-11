@@ -83,7 +83,7 @@ class LocalizationTest {
                 assertEquals(Provider.GEMINI, settings.provider)
                 assertEquals(Provider.GROQ, settings.rewriteProvider)
                 assertEquals(GroqModel.LARGE_V3, settings.groqModel)
-                assertEquals("gemini-3.5-transcribe", settings.provider.sttModel(settings.groqModel))
+                assertEquals("gemini-transcribe-1", settings.provider.sttModel(settings.groqModel))
                 assertEquals("TapStop", settings.personalDictionary)
                 assertEquals(128, settings.bubbleY)
             }

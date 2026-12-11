@@ -51,7 +51,7 @@ class GeminiSpeechToTextProviderTest {
             Connection(it).also { connection -> request = connection }
         }, durationMs = { 100 }, clock = listOf(20L, 34L).let { values -> values.iterator()::next })
         val result = stt.transcribe(audio)
-        assertEquals(SttResult("Äh, hallo!\nWeiter.", sttMs = 14, provider = Provider.GEMINI, model = "gemini-3.5-transcribe"), result)
+        assertEquals(SttResult("Äh, hallo!\nWeiter.", sttMs = 14, provider = Provider.GEMINI, model = "gemini-transcribe-1"), result)
         assertEquals("https://generativelanguage.googleapis.com/v1beta/interactions", request.url.toString())
         assertEquals("test-key", request.getRequestProperty("x-goog-api-key"))
         assertNull(request.getRequestProperty("Authorization"))
@@ -67,6 +67,19 @@ class GeminiSpeechToTextProviderTest {
         val input = body.getJSONArray("input").getJSONObject(0)
         assertEquals("audio/m4a", input.getString("mime_type"))
         assertArrayEquals(bytes, Base64.getDecoder().decode(input.getString("data")))
+    }
+
+    @Test fun sendsVocabularyWithInlineAudioInRawMode() {
+        lateinit var request: Connection
+        val audio = temp.newFile().apply { writeBytes(byteArrayOf(1)) }
+        val stt = GeminiSpeechToTextProvider("test-key", dictionary = "  Köln  \n\n CI Runner ", openConnection = {
+            Connection(it).also { connection -> request = connection }
+        }, durationMs = { 1 })
+        DictationProcessor(stt, rewrite = { _, _ -> error("Raw must skip rewriting") }).process(audio, Mode.BLITZTEXT)
+        val config = JSONObject(request.output.toString())
+            .getJSONObject("generation_config").getJSONObject("transcription_config")
+        assertEquals("verbatim", config.getJSONObject("mode").getString("type"))
+        assertEquals("[\"Köln\",\"CI Runner\"]", config.getJSONArray("custom_vocabulary").toString())
     }
 
     @Test fun rejectsMissingKeyEmptyOversizeAndOverlongRecordingsBeforeOpeningConnection() {
@@ -142,7 +155,7 @@ class GeminiSpeechToTextProviderTest {
             val requests = mutableListOf<Connection>()
             var uploadedBytes = 0L
             lateinit var stt: GeminiSpeechToTextProvider
-            stt = GeminiSpeechToTextProvider("test-key", openConnection = { url ->
+            stt = GeminiSpeechToTextProvider("test-key", dictionary = "Köln", openConnection = { url ->
                 when (requests.size) {
                     0 -> Connection(url, uploadLocation = "https://generativelanguage.googleapis.com/upload/session?upload_id=fixture")
                     1 -> Connection(url, """{"file":{"state":"ACTIVE","uri":"https://generativelanguage.googleapis.com/v1beta/files/audio"}}""",
@@ -166,7 +179,10 @@ class GeminiSpeechToTextProviderTest {
             assertEquals("upload, finalize", requests[1].getRequestProperty("X-Goog-Upload-Command"))
             assertNull(requests[1].getRequestProperty("x-goog-api-key"))
             if (outcome == "success") {
-                val input = JSONObject(requests[2].output.toString()).getJSONArray("input").getJSONObject(0)
+                val body = JSONObject(requests[2].output.toString())
+                val config = body.getJSONObject("generation_config").getJSONObject("transcription_config")
+                assertEquals("Köln", config.getJSONArray("custom_vocabulary").getString(0))
+                val input = body.getJSONArray("input").getJSONObject(0)
                 assertEquals("https://generativelanguage.googleapis.com/v1beta/files/audio", input.getString("uri"))
                 assertFalse(input.has("data"))
             }

@@ -22,6 +22,7 @@ import java.util.concurrent.TimeUnit
 internal class GeminiSpeechToTextProvider(
     private val key: String,
     private val diagnostic: DictationTrace? = null,
+    dictionary: String = "",
     private val openConnection: (URL) -> HttpURLConnection = { url ->
         val factory = if (BuildConfig.DEBUG) DictationTrace.connectionFactory else null
         factory?.invoke(url) ?: url.openConnection() as HttpURLConnection
@@ -39,6 +40,7 @@ internal class GeminiSpeechToTextProvider(
     private var activeConnection: HttpURLConnection? = null
     @Volatile private var stopped: UiFailure? = null
     private val model = Provider.GEMINI.sttModel(GroqModel.LARGE_V3_TURBO)
+    private val vocabulary = PersonalDictionary.entries(dictionary)
 
     override fun cancel() {
         diagnostic?.event("cancel_requested")
@@ -125,7 +127,10 @@ internal class GeminiSpeechToTextProvider(
         .put("store", false)
         .put("generation_config", JSONObject().put("transcription_config", JSONObject()
             .put("mode", JSONObject().put("type", "verbatim"))
-            .put("language_codes", JSONArray().put("de-DE"))))
+            .put("language_codes", JSONArray().put("de-DE"))
+            .apply {
+                if (vocabulary.isNotEmpty()) put("custom_vocabulary", JSONArray(vocabulary))
+            }))
 
     private fun upload(audio: File, size: Long, name: String): String {
         val metadata = JSONObject().put("file", JSONObject().put("name", name)).toString().toByteArray()

@@ -47,4 +47,4 @@ Wörterbuchinhalte werden nicht an DictationTrace oder UsageStats weitergereicht
 Cloud-STT und Cloud-Rewrite erhalten Kontext beim jeweiligen Request; die UI
 weist darauf hin. Lokale STT mit Cloud-Rewrite nutzt das Wörterbuch nur dort.
 
-Gemini-STT verwendet das Wörterbuch derzeit nicht. Bei Plus, Chat und Formal erhält der gewählte Rewrite-Provider den Kontext.
+Gemini erhält ein nichtleeres Wörterbuch als Liste in `generation_config.transcription_config.custom_vocabulary`. Das gilt für direkt eingebettete Aufnahmen und Aufnahmen über die Files API, auch im Modus Roh. Bei Plus, Chat und Formal erhält der gewählte Rewrite-Provider ebenfalls Wörterbuchkontext.

@@ -55,8 +55,8 @@
     <string name="api_key_save_failed">API-Key konnte nicht gespeichert werden.</string>
     <string name="granted">Aktiv</string>
     <string name="missing">Fehlt</string>
-    <string name="dictionary_limit_cloud">Bis zu 200 Einträge / 8 KiB. OpenAI und Groq verwenden den Anfang bis zum STT-Prompt-Limit. Gemini verwendet das Wörterbuch nur bei der Textüberarbeitung.</string>
-    <string name="dictionary_limit_full">Bis zu 200 Einträge / 8 KiB. OpenAI und Groq verwenden den Anfang bis zum STT-Prompt-Limit. Gemini und Qualcomm verwenden das Wörterbuch nur bei der Textüberarbeitung.</string>
+    <string name="dictionary_limit_cloud">Bis zu 200 Einträge / 8 KiB. OpenAI und Groq verwenden den Anfang bis zum STT-Prompt-Limit. Gemini verwendet die gespeicherten Einträge bei der Spracherkennung.</string>
+    <string name="dictionary_limit_full">Bis zu 200 Einträge / 8 KiB. OpenAI und Groq verwenden den Anfang bis zum STT-Prompt-Limit. Gemini verwendet die gespeicherten Einträge bei der Spracherkennung. Bei Qualcomm kommt das Wörterbuch bei der Cloud-Überarbeitung zum Einsatz.</string>
     <string name="dictionary_truncated">Größenlimit erreicht. Nur vollständige Einträge vom Anfang gespeichert.</string>
     <string name="dictionary_saved">Wörterbuch gespeichert.</string>
     <string name="rewrite_follow_stt">Automatisch: wie Spracherkennung</string>

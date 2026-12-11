@@ -24,7 +24,7 @@ enum class Provider(val label: String) {
     fun sttModel(groqModel: GroqModel): String = when (this) {
         OPENAI -> "whisper-1"
         GROQ -> groqModel.id
-        GEMINI -> "gemini-3.5-transcribe"
+        GEMINI -> "gemini-transcribe-1"
         QUALCOMM_LOCAL -> "whisper-large-v3-turbo"
     }
     companion object { val rewriteProviders = listOf(OPENAI, GROQ) }
