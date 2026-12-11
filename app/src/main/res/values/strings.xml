@@ -64,8 +64,8 @@
     <string name="api_key_save_failed">Could not save the API key.</string>
     <string name="granted">Granted</string>
     <string name="missing">Missing</string>
-    <string name="dictionary_limit_cloud">Up to 200 entries / 8 KiB. OpenAI and Groq use the first entries up to the STT prompt limit. Gemini uses the dictionary only for rewriting.</string>
-    <string name="dictionary_limit_full">Up to 200 entries / 8 KiB. OpenAI and Groq use the first entries up to the STT prompt limit. Gemini and Qualcomm use the dictionary only for rewriting.</string>
+    <string name="dictionary_limit_cloud">Up to 200 entries / 8 KiB. OpenAI and Groq use the first entries up to the STT prompt limit. Gemini uses saved entries to guide transcription.</string>
+    <string name="dictionary_limit_full">Up to 200 entries / 8 KiB. OpenAI and Groq use the first entries up to the STT prompt limit. Gemini uses saved entries to guide transcription. With Qualcomm, the dictionary is used during cloud rewriting.</string>
     <string name="dictionary_truncated">Size limit reached. Only complete entries from the start of the list were saved.</string>
     <string name="dictionary_saved">Dictionary saved.</string>
     <string name="rewrite_follow_stt">Automatic: match speech recognition</string>

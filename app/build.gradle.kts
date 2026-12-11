@@ -46,8 +46,8 @@ android {
         applicationId = "de.kf.tapstop"
         minSdk = 29
         targetSdk = 35
-        versionCode = 13
-        versionName = "0.13"
+        versionCode = 14
+        versionName = "0.14"
         resourceConfigurations += listOf("en", "de")
         testInstrumentationRunner = "de.kf.tapstop.StatsInstrumentation"
         buildConfigField("boolean", "QUALCOMM_RUNTIME_INCLUDED", (qualcommRuntimeDir != null).toString())

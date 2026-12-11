@@ -12,7 +12,7 @@
 ## APIs und Modelle
 - OpenAI: https://api.openai.com/v1 — POST /audio/transcriptions (whisper-1); POST /chat/completions (gpt-4o-mini).
 - Groq: https://api.groq.com/openai/v1 — dieselben Endpunkte; STT whisper-large-v3 oder whisper-large-v3-turbo; Rewrite openai/gpt-oss-120b.
-- Gemini: gemini-3.5-transcribe, Interactions API, wortgetreu mit de-DE; Rewrite separat über OpenAI oder Groq.
+- Gemini: gemini-transcribe-1, Interactions API, wortgetreu mit de-DE und persönlichem Transkriptionsvokabular; Rewrite separat über OpenAI oder Groq.
 - Cloudzugriff direkt aus der App über HttpURLConnection, Bearer-Authentifizierung mit eigenen API-Keys; kein eigener Backend-Server.
 - Lokal: Whisper Large V3 Turbo FP16 über Qualcomm VoiceAI/QAIRT/QNN auf der NPU; benötigt separat importierte Modelle (~2,2 GB) und einen Build mit lizenzierter Runtime.
 - Lokale Targets: SM8650/HTP V75 (Galaxy S24 Ultra) und SM8845/SM8845P/HTP V81 (HONOR MagicPad 4); keine allgemeine Snapdragon-Kompatibilität.

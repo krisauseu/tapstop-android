@@ -44,7 +44,7 @@ internal object SpeechToTextProviders {
                dictionary: String = Settings(context).personalDictionary): SpeechToTextProvider = when (provider) {
         Provider.OPENAI, Provider.GROQ -> CloudSpeechToTextProvider(provider, model, key,
             ApiClient(provider, model).also { it.diagnostic = diagnostic }, dictionary)
-        Provider.GEMINI -> GeminiSpeechToTextProvider(key, diagnostic)
+        Provider.GEMINI -> GeminiSpeechToTextProvider(key, diagnostic, dictionary = dictionary)
         Provider.QUALCOMM_LOCAL -> {
             if (BuildConfig.QUALCOMM_RUNTIME_INCLUDED) QualcommRuntime.get(context)
             else error("Select a cloud speech recognition provider")

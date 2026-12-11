@@ -23,11 +23,11 @@ Planned screenshots cover the dashboard, provider settings, and the four-mode bu
 | --- | --- | --- |
 | OpenAI | `whisper-1` | `gpt-4o-mini`, temperature 0.3 |
 | Groq | `whisper-large-v3` or `whisper-large-v3-turbo` | `openai/gpt-oss-120b`, temperature 0.2 for Plus and Formal, 0.4 for Chat |
-| Google Gemini, selected manually | `gemini-3.5-transcribe`, verbatim with the `de-DE` language hint | OpenAI or Groq, selected separately |
+| Google Gemini, selected manually | `gemini-transcribe-1`, verbatim with the `de-DE` language hint | OpenAI or Groq, selected separately |
 
 STT and rewrite can be combined independently, for example Gemini transcription with Groq rewriting. Automatic rewrite follows the selected STT provider for OpenAI and Groq. For Gemini, it uses the most recent OpenAI or Groq STT choice. New profiles start with OpenAI. TapStop fixes the STT provider when recording starts and reads mode and rewrite settings when recording stops.
 
-Gemini sends the original M4A through the Google Interactions API with `store=false`. If the Base64-encoded request including JSON exceeds 20 MB, TapStop uploads the audio through the Files API and attempts to delete it after success, failure, or cancellation. A lost connection can prevent deletion. Google automatically deletes uploaded files after 48 hours. Gemini accepts recordings up to one hour. For Gemini dictation the personal dictionary is used during OpenAI or Groq rewriting. [Transcription](https://aistudio.google.com/docs/transcribe) · [Files API](https://aistudio.google.com/docs/files)
+Gemini sends the original M4A through the Google Interactions API with `store=false`. If the Base64-encoded request including JSON exceeds 20 MB, TapStop uploads the audio through the Files API and attempts to delete it after success, failure, or cancellation. A lost connection can prevent deletion. Google automatically deletes uploaded files after 48 hours. TapStop limits Gemini recordings to one hour. Gemini receives personal dictionary entries as transcription vocabulary, including in Raw mode. [Transcription](https://aistudio.google.com/docs/transcribe) · [Files API](https://aistudio.google.com/docs/files)
 
 ## 5. Cloud Releases
 
@@ -59,7 +59,7 @@ Version 0.11 moved the bubble and picker to `TYPE_ACCESSIBILITY_OVERLAY`. Versio
 3. Grant microphone access and enable **TapStop Text Insertion** (shown as **TapStop Texteingabe** in German) in Android accessibility settings.
 4. Start the bubble from the visible TapStop app. Focus an editor in another app, tap the bubble, speak, and tap again. The bubble turns red while recording and blue while processing.
 
-The personal dictionary accepts one term or expression per line, up to 200 entries or 8 KiB. OpenAI and Groq STT use entries from the beginning of the list up to the prompt limit. With Gemini, the dictionary is used during cloud rewriting. [Personal dictionary](docs/PERSONAL_DICTIONARY.md)
+The personal dictionary accepts one term or expression per line, up to 200 entries or 8 KiB. OpenAI and Groq STT use entries from the beginning of the list up to the prompt limit. Gemini receives the saved entries as transcription vocabulary. Cloud rewriting also uses the dictionary. [Personal dictionary](docs/PERSONAL_DICTIONARY.md)
 
 For v0.12, reselect providers and modes, enter keys again, copy dictionary entries manually, and position the new bubble. The old statistics and private diagnostic files remain in the old app's storage.
 

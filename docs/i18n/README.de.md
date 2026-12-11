@@ -23,11 +23,11 @@ Geplant sind Screenshots des Dashboards, der Provider-Einstellungen und der Blas
 | --- | --- | --- |
 | OpenAI | `whisper-1` | `gpt-4o-mini`, Temperatur 0,3 |
 | Groq | `whisper-large-v3` oder `whisper-large-v3-turbo` | `openai/gpt-oss-120b`, Temperatur 0,2 für Plus und Formal, 0,4 für Chat |
-| Google Gemini, manuell wählbar | `gemini-3.5-transcribe`, wortgetreu mit dem Sprachhinweis `de-DE` | Separat ausgewähltes OpenAI oder Groq |
+| Google Gemini, manuell wählbar | `gemini-transcribe-1`, wortgetreu mit dem Sprachhinweis `de-DE` | Separat ausgewähltes OpenAI oder Groq |
 
 STT und Überarbeitung lassen sich unabhängig kombinieren, etwa Gemini für die Transkription und Groq für die Überarbeitung. Die automatische Überarbeitung folgt bei OpenAI und Groq dem gewählten STT-Anbieter. Bei Gemini verwendet sie die letzte STT-Auswahl von OpenAI oder Groq. Neue Profile beginnen mit OpenAI. TapStop legt den STT-Anbieter beim Aufnahmestart fest und liest Modus und Überarbeitungseinstellungen beim Stopp.
 
-Gemini sendet die originale M4A über die Google Interactions API mit `store=false`. Überschreitet der Base64-kodierte Request einschließlich JSON 20 MB, lädt TapStop das Audio über die Files API hoch und versucht, es nach Erfolg, Fehler oder Abbruch zu löschen. Ein Verbindungsverlust kann die Löschung verhindern. Google löscht hochgeladene Dateien nach 48 Stunden automatisch. Gemini akzeptiert Aufnahmen bis zu einer Stunde. Bei Gemini-Diktaten wird das persönliche Wörterbuch bei der Überarbeitung mit OpenAI oder Groq verwendet. [Transkription](https://aistudio.google.com/docs/transcribe) · [Files API](https://aistudio.google.com/docs/files)
+Gemini sendet die originale M4A über die Google Interactions API mit `store=false`. Überschreitet der Base64-kodierte Request einschließlich JSON 20 MB, lädt TapStop das Audio über die Files API hoch und versucht, es nach Erfolg, Fehler oder Abbruch zu löschen. Ein Verbindungsverlust kann die Löschung verhindern. Google löscht hochgeladene Dateien nach 48 Stunden automatisch. TapStop begrenzt Gemini-Aufnahmen auf eine Stunde. Gemini erhält die Einträge des persönlichen Wörterbuchs als Vokabular für die Spracherkennung, auch im Modus Roh. [Transkription](https://aistudio.google.com/docs/transcribe) · [Files API](https://aistudio.google.com/docs/files)
 
 ## 5. Cloud-Releases
 
@@ -59,7 +59,7 @@ Version 0.11 stellte Blase und Fächer auf `TYPE_ACCESSIBILITY_OVERLAY` um. Vers
 3. Erlaube Mikrofonzugriff und aktiviere **TapStop Texteingabe** in den Android-Bedienungshilfen.
 4. Starte die Blase aus der sichtbaren TapStop-App. Fokussiere ein Eingabefeld einer anderen App, tippe auf die Blase, sprich und tippe erneut. Während der Aufnahme ist die Blase rot, während der Verarbeitung blau.
 
-Das persönliche Wörterbuch nimmt pro Zeile einen Begriff oder Ausdruck auf, bis zu 200 Einträge oder 8 KiB. OpenAI und Groq STT verwenden Einträge vom Listenanfang bis zum Prompt-Limit. Bei Gemini wird das Wörterbuch bei der Cloud-Überarbeitung genutzt. [Persönliches Wörterbuch](../PERSONAL_DICTIONARY.md)
+Das persönliche Wörterbuch nimmt pro Zeile einen Begriff oder Ausdruck auf, bis zu 200 Einträge oder 8 KiB. OpenAI und Groq STT verwenden Einträge vom Listenanfang bis zum Prompt-Limit. Gemini erhält die gespeicherten Einträge als Vokabular für die Spracherkennung. Auch die Cloud-Überarbeitung verwendet das Wörterbuch. [Persönliches Wörterbuch](../PERSONAL_DICTIONARY.md)
 
 Wähle für v0.12 Anbieter und Modi erneut, gib Keys wieder ein, übertrage Wörterbucheinträge manuell und positioniere die neue Blase. Alte Statistiken und private Diagnosedateien bleiben im Speicher der alten App.
 
